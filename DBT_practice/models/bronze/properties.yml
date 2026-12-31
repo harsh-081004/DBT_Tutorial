@@ -1,9 +1,26 @@
 models:
-  - name: stg_jaffle_shop__customers #  Must match the filename of a model -- including case sensitivity.
-    config:
-      tags: ['pii']
+  - name: bronze_sales
     columns:
-      - name: customer_id
+      - name: sales_id
+        data_tests:
+          - generic_non_negative
+          - unique
+          - not_null
+  - name: bronze_store
+    columns:
+      - name: store_name
         data_tests:
           - unique
           - not_null
+      - name: store_name
+        data_tests:
+          - accepted_values: 
+              arguments:
+                values: ['MegaMart Manhattan', 'MegaMart Brooklyn', 'MegaMart Austin', 'MegaMart San Jose', 'MegaMart Toronto']
+              config:
+                severity: warn
+      - name: country
+        data_tests:
+          - accepted_values: 
+              arguments:
+                values: ['USA', 'Canada']
