@@ -1,7 +1,15 @@
-DBT_practice:
+dbt_practice:
   outputs:
     dev:
       catalog: dbt_tutorial
+      host: dbc-b003bfbc-db26.cloud.databricks.com
+      http_path: /sql/1.0/warehouses/2e8292abc7c7c60a
+      schema: default
+      threads: 1
+      token: Your_Databricks_Token
+      type: databricks
+    prod:
+      catalog: dbt_tut_prod
       host: dbc-b003bfbc-db26.cloud.databricks.com
       http_path: /sql/1.0/warehouses/2e8292abc7c7c60a
       schema: default
